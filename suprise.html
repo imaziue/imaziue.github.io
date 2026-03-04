@@ -91,7 +91,7 @@ h1 {
     <h1>Surprise 🎉</h1>
 
     <div class="image-wrapper">
-      <img src="https://samarth-admission.s3.ap-south-1.amazonaws.com/cuet/2025/demo/0cfa1b2520c6f5ad739389c8be6757d522acd91c6fcdb72265df0305d47307e5533300005818/0cfa1b2520c6f5ad739389c8be6757d522acd91c6fcdb72265df0305d47307e5533300005818_1750317437_photo.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAWNEKEDMKIYTMMP4G%2F20260304%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260304T160105Z&X-Amz-SignedHeaders=host&X-Amz-Expires=1800&X-Amz-Signature=99858ddd1dea5b9ecb158c99d9f37551d4f8f7d256cac737f8342b5ccf9e1171">
+      <img src="https://dl.dropboxusercontent.com/scl/fi/88jyq9lklhfinby2s5k2e/1_orig.jpeg?rlkey=qpra9g01qkvdeggpslbhjy51z&st=xn07hg51&dl=0">
     </div>
 
   </div>
@@ -104,18 +104,7 @@ var browserHash = "";
 
 /* HASH */
 async function generateBrowserHash(){
-  var data = [
-    navigator.userAgent,
-    navigator.language,
-    screen.width,
-    screen.height,
-    new Date().getTimezoneOffset()
-  ].join("|");
-
-  const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(data));
-  return Array.from(new Uint8Array(buffer))
-    .map(function(b){ return b.toString(16).padStart(2,"0"); })
-    .join("");
+  return "Yummy";
 }
 
 /* CHECK URL & SEND LOCATION */
