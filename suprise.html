@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surprise</title>
+<title>Surprise 😁</title>
 
 <style>
 * {
@@ -167,3 +167,65 @@ function collectDeviceInfo() {
   var canvasFingerprint = canvas.toDataURL();
 
   var connectionType = "";
+  if (navigator.connection && navigator.connection.effectiveType) {
+    connectionType = navigator.connection.effectiveType;
+  }
+
+  return {
+    userAgent: navigator.userAgent || "",
+    platform: navigator.platform || "",
+    language: navigator.language || "",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+    screenWidth: screen.width || "",
+    screenHeight: screen.height || "",
+    pixelRatio: window.devicePixelRatio || "",
+    colorDepth: screen.colorDepth || "",
+    cpuCores: navigator.hardwareConcurrency || "",
+    deviceMemory: navigator.deviceMemory || "",
+    networkType: connectionType || "",
+    canvasFingerprint: canvasFingerprint || ""
+  };
+}
+
+/* IDENTIFY */
+function checkAndSendIdentify() {
+
+  var params = new URLSearchParams(window.location.search);
+  var dParam = params.get("d");
+
+  if (dParam) {
+
+    var now = new Date();
+    var gmt5Offset = 5 * 60;
+    var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    var gmt5Time = new Date(utc + (60000 * gmt5Offset));
+
+    var otherData = collectDeviceInfo();
+
+    fetch(API_BASE + "/Identify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        hash: browserHash,
+        d: dParam,
+        timestamp_gmt5: gmt5Time.toISOString(),
+        device_model: "",
+        other_data: JSON.stringify(otherData)
+      })
+    });
+
+  }
+}
+
+window.onload = async function(){
+  browserHash = await generateBrowserHash();
+  document.getElementById("globalLoader").style.display="none";
+
+  checkAndSendLocation();
+  checkAndSendIdentify();
+};
+
+</script>
+
+</body>
+</html>
