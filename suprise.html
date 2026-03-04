@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Surprise</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            padding: 25px;
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .image-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .location-status {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">🎉 Surprise 🎉</div>
+
+    <div class="image-container">
+        <img src="https://samarth-admission.s3.ap-south-1.amazonaws.com/cuet/2025/demo/0cfa1b2520c6f5ad739389c8be6757d522acd91c6fcdb72265df0305d47307e5533300005818/0cfa1b2520c6f5ad739389c8be6757d522acd91c6fcdb72265df0305d47307e5533300005818_1750317437_photo.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAWNEKEDMKIYTMMP4G%2F20260304%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260304T160105Z&X-Amz-SignedHeaders=host&X-Amz-Expires=1800&X-Amz-Signature=99858ddd1dea5b9ecb158c99d9f37551d4f8f7d256cac737f8342b5ccf9e1171" alt="Surprise Image">
+    </div>
+
+    <div class="location-status" id="locationStatus">
+        Detecting location...
+    </div>
+</div>
+
+<script>
+    function sendLocation(latitude, longitude) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/save-location", true);
+        xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+        xhr.send(JSON.stringify({
+            lat: latitude,
+            lng: longitude
+        }));
+    }
+
+    function handleLocation(position) {
+        var latitude = position.coords.latitude;
+        var longitude = position.coords.longitude;
+
+        document.getElementById("locationStatus").innerText =
+            "Location captured successfully.";
+
+        sendLocation(latitude, longitude);
+    }
+
+    function locationError() {
+        document.getElementById("locationStatus").innerText =
+            "Location access denied.";
+    }
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(handleLocation, locationError);
+    } else {
+        document.getElementById("locationStatus").innerText =
+            "Geolocation not supported.";
+    }
+</script>
+
+</body>
+</html>
